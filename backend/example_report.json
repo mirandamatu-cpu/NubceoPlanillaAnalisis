@@ -1,0 +1,123 @@
+﻿{
+  "meta": {
+    "platform": "MercadoPago",
+    "date_from": "2025-12-01",
+    "date_to": "2025-12-31",
+    "tenant": "T-220",
+    "pec": "PEC-103",
+    "from_customer": false,
+    "user": "Analista CX",
+    "review_datetime": "2026-01-30 09:30",
+    "tolerance": 0.01,
+    "fee_rate_threshold": 0.15,
+    "outliers_n": 10,
+    "refunds_n": 10
+  },
+  "step1": {
+    "estado": "CON_DIFERENCIAS",
+    "summary": {
+      "total_bruto": 150000.5,
+      "total_neto": 123400.25,
+      "total_impuestos": 14500.0,
+      "total_deducciones": 12100.25,
+      "ventas_count": 1200,
+      "devoluciones_count": 38
+    },
+    "checks": [
+      {"codigo": "R1", "nombre": "Monto Neto = Bruto - Impuestos - Deducciones", "status": "OK", "incidencias": 0},
+      {"codigo": "R2", "nombre": "Total Impuestos concilia", "status": "ERROR", "incidencias": 2},
+      {"codigo": "R3", "nombre": "Total Deducciones concilia", "status": "OK", "incidencias": 0},
+      {"codigo": "R4", "nombre": "Bruto = suma de ventas", "status": "ERROR", "incidencias": 1},
+      {"codigo": "R5", "nombre": "Ventas con Liquidación ID", "status": "ERROR", "incidencias": 3},
+      {"codigo": "R6", "nombre": "Liquidaciones sin ventas", "status": "OK", "incidencias": 0},
+      {"codigo": "R4T", "nombre": "Suma Bruto Liquidaciones = Suma Bruto Ventas", "status": "ERROR", "incidencias": 1}
+    ],
+    "incidences": [
+      {
+        "severidad": "ERROR",
+        "regla": "R2",
+        "entidad": "Liquidación",
+        "plataforma": "MercadoPago",
+        "id_liquidacion": "LQ-1033",
+        "referencia": "REF-9932",
+        "id_venta": null,
+        "campo": "Total de Impuestos",
+        "esperado": 305.22,
+        "actual": 280.22,
+        "diferencia": -25.0,
+        "hipotesis": "Detalle de impuestos incompleto o duplicado",
+        "accion_sugerida": "Revisar impuestos asociados o ejecutar sync"
+      }
+    ],
+    "outliers": [
+      {
+        "id_liquidacion": "LQ-1040",
+        "monto_bruto": 2300.0,
+        "total_impuestos": 250.0,
+        "total_deducciones": 140.0,
+        "fee_rate": 0.1696,
+        "causa_probable": "Comisiones altas o devoluciones cruzadas"
+      }
+    ],
+    "refunds_ratio": [
+      {"fecha": "2025-12-10", "ventas_count": 210, "devoluciones_count": 12, "ratio": 0.0571}
+    ],
+    "top_refunds": [
+      {"id_venta": "V-9981", "id_liquidacion": "LQ-1040", "monto_bruto": -450.0, "referencia": "REF-32"}
+    ],
+    "color_groups": [
+      {
+        "group_key": "LQ-1040__REF-32",
+        "id_liquidacion": "LQ-1040",
+        "referencia": "REF-32",
+        "rows_liquidaciones": [12],
+        "rows_ventas": [45, 46],
+        "mismatch_ref_rows_ventas": [49]
+      }
+    ],
+    "reference_conflicts": [
+      {
+        "referencia": "REF-777",
+        "liquidacion_ids": ["LQ-1001", "LQ-1002"],
+        "rows_ventas": [88, 102]
+      }
+    ]
+  },
+  "step2": {
+    "available": true,
+    "platform": "MercadoPago",
+    "match_rate": 0.92,
+    "counts": {
+      "nubceo_ventas": 1200,
+      "plataforma_ventas": 1180,
+      "matched": 1100,
+      "missing_in_platform": 80,
+      "missing_in_nubceo": 60
+    },
+    "totals": {
+      "nubceo_bruto": 150000.5,
+      "plataforma_bruto": 149500.5,
+      "diff_bruto": -500.0,
+      "nubceo_neto": 150000.5,
+      "plataforma_neto": 148900.0,
+      "diff_neto": -1100.5
+    },
+    "evidence": [
+      {"id_venta": "V-8821", "campo": "Id Venta", "nubceo": "Presente", "plataforma": "No encontrado", "diferencia": null, "accion": "Revisar faltante o sync"}
+    ]
+  },
+  "step3": {
+    "recomendado": true,
+    "criterio": "fecha de venta",
+    "motivo": "Diferencias detectadas en conciliación",
+    "warning": null
+  },
+  "step4": {
+    "title": "PEC-103 - DIFERENCIAS DE CONCILIACION - MercadoPago",
+    "zendesk_text": "...",
+    "redmine_text": "...",
+    "nota_interna": "No enviar al cliente.",
+    "adjuntos_sugeridos": ["Excel analizado", "Capturas de incidencias", "Comprobantes"]
+  }
+}
+
